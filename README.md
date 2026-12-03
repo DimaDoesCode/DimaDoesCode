@@ -20,7 +20,7 @@ I test how LLM-based decision systems actually behave: not only whether the answ
 - Decision thresholds are justified in none of the 10 applicable cases.
 - The card also does several things well: counts behind rates are shown in two figures, and the lack of multiple-comparison correction is stated openly.
 
-This is a review of the document's reporting, **not a safety assessment of any model**, and it makes no claim about anyone's intentions. Independent work, not affiliated with or endorsed by the developer. Status: draft; questions were sent to the authors on [date].
+This is a review of the document's reporting, **not a safety assessment of any model**, and it makes no claim about anyone's intentions. Independent work, not affiliated with or endorsed by the developer. Status: draft; questions were sent to the authors.
 
 ---
 
