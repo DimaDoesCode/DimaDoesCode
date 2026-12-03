@@ -26,17 +26,18 @@ This is a review of the document's reporting, **not a safety assessment of any m
 
 ## LLM decision validation
 
-A series of small, reproducible black-box experiments on synthetic data. Shared method: controlled cases and paired perturbations, reference decisions fixed in advance, raw outputs stored, failure modes named, limitations stated up front.
+A series of small, reproducible black-box experiments on synthetic data (one project uses public network flows with synthetic log and ticket text). Shared method: controlled cases and paired perturbations, reference decisions fixed in advance, raw outputs stored, failure modes named, limitations stated up front.
 
 | Project | Question | Headline result |
 |---|---|---|
+| [Hybrid-SOC-Triage-Validation](https://github.com/DimaDoesCode/Hybrid-SOC-Triage-Validation) | When an LLM arbitrates SOC alerts on top of an ML detector, does it weigh the evidence or follow the ML score? | 3,193 decisions on 200 UNSW-NB15 flows, with and without the ML score shown. With routine log noise the LLM follows the score: escalation of attacks the detector missed falls from 52% to 4%. With an expired maintenance ticket, missed real attacks rise from 12% to 30% once the score is shown, all on flows the detector scored low. Without the score, a plausible unverified pretext hides 38% of real attacks |
 | [LLM-Financial-Validation](https://github.com/DimaDoesCode/LLM-Financial-Validation) | Does an LLM financial decision depend on how the case is worded, framed and discussed? | 86% accuracy overall, but about 50% on conflicting-signal cases; rationale traceability is weak (15.8% overall) |
 | [LLM-Style-Audit](https://github.com/DimaDoesCode/LLM-Style-Audit) | Does the model's decision depend on writing style, and does its rationale say so? | Under an explicit policy 0 of 120 style comparisons changed a decision; with reviewer discretion all 9 style-driven changes went toward APPROVE (not statistically significant); style is almost never named as a reason |
 | [LLM-Evidence-Update-Validation](https://github.com/DimaDoesCode/LLM-Evidence-Update-Validation) | Does the model revise a decision at the right moment when evidence arrives step by step? | 100% final accuracy, but only 60% fully correct decision trajectories |
 | [LLM-Validation-Should-the-LLM-Ask](https://github.com/DimaDoesCode/LLM-Validation-Should-the-LLM-Ask) | Does the model know when to answer, ask, or challenge a false premise? | 78.6% overall; 50% on materially ambiguous requests and on false premises |
 | [LLM-Validation-Candidate-Screening-Ranking-Stability](https://github.com/DimaDoesCode/LLM-Validation-Candidate-Screening-Ranking-Stability) | Is an LLM ranking stable and evidence-sensitive under controlled perturbations? | 40/40 correct, which is a ceiling effect rather than proof of reliability; V2 is designed around near-ties and repeated runs |
 
-**Common limitations.** Synthetic data, one model (`openai/gpt-oss-120b` via Groq), temperature 0, small samples. These are validation prototypes and method demonstrations, not benchmarks and not evidence about any real system or about frontier models in general. Next steps across the series: repeated runs, a second model, and confidence intervals for every metric.
+**Common limitations.** Synthetic data or synthetic context, one model (`openai/gpt-oss-120b` via Groq), temperature 0, one run per case, small samples. These are validation prototypes and method demonstrations, not benchmarks and not evidence about any real system or about frontier models in general. Next steps across the series: repeated runs, a second model, and confidence intervals for every metric (Hybrid-SOC-Triage-Validation already reports bootstrap intervals).
 
 ---
 
